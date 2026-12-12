@@ -1,0 +1,16 @@
+<section class="hello">
+  <h2>Hello, {{ userName() || name() }}! 👋</h2>
+
+  <input
+    type="text"
+    placeholder="Type your name"
+    [ngModel]="userName()"
+    (ngModelChange)="userName.set($event)"
+  />
+
+  <button (click)="sayHello()">Say hello</button>
+
+  @if (clicks() > 0) {
+    <p>You said hello {{ clicks() }} time{{ clicks() === 1 ? '' : 's' }}.</p>
+  }
+</section>
